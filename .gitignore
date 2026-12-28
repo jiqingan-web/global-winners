@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+site/data/us.json
+site/data/crypto.json
+site/data/jp.json
+site/data/cn.json
+site/data/hk.json
+site/data/kr.json
+site/data/tw.json
