@@ -55,9 +55,33 @@ CRYPTO_EXCLUDE = {
 CRYPTO_EXCLUDE_RE = re.compile(r"tokeni[sz]ed|xstock|wrapped|staked|bridged|\bgold\b", re.I)
 
 
+def detect_macos_proxy():
+    """如果环境变量没设代理，自动读取 macOS 系统代理（如 Clash Verge 127.0.0.1:7897）。"""
+    if os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or os.environ.get("ALL_PROXY"):
+        return None
+    try:
+        out = subprocess.check_output(["scutil", "--proxy"], timeout=3).decode("utf-8", "ignore")
+        kv = {}
+        for line in out.splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                kv[k.strip()] = v.strip()
+        if kv.get("HTTPSEnable") == "1" and kv.get("HTTPSProxy") and kv.get("HTTPSPort"):
+            return f"http://{kv['HTTPSProxy']}:{kv['HTTPSPort']}"
+    except Exception:
+        pass
+    return None
+
+
+SYSTEM_PROXY = detect_macos_proxy()
+
+
 def curl_json(url, payload=None, timeout=30):
-    """使用系统 curl 绕过部分 macOS Python SSL 证书链问题。"""
-    cmd = ["curl", "-sS", "--max-time", str(timeout), url]
+    """使用系统 curl 绕过部分 macOS Python SSL 证书链问题，并自动使用系统代理。"""
+    cmd = ["curl", "-sS", "--max-time", str(timeout)]
+    if SYSTEM_PROXY:
+        cmd += ["-x", SYSTEM_PROXY]
+    cmd.append(url)
     if payload is not None:
         cmd += ["-X", "POST", "-H", "Content-Type: application/json", "-d", json.dumps(payload)]
     for attempt in range(3):
