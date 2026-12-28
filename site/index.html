@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全球纯涨幅榜 · 30天~5年全市场扫描</title>
+<style>
+:root{
+  --bg:#0d1117;--s1:#161b22;--s2:#1c232d;--s3:#263040;
+  --line:#2b3544;--t1:#f0f6fc;--t2:#b7c2d0;--t3:#7c8a9e;
+  --acc:#3b82f6;--acc2:#60a5fa;--up:#22c55e;--down:#ef4444;--warn:#f59e0b;
+  --upbg:rgba(34,197,94,.12);--downbg:rgba(239,68,68,.12);--warnbg:rgba(245,158,11,.14);
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+[data-theme="light"]{
+  --bg:#f4f6f9;--s1:#ffffff;--s2:#f0f3f7;--s3:#e2e8f0;
+  --line:#d8e0ea;--t1:#0f172a;--t2:#334155;--t3:#64748b;
+  --acc:#2563eb;--acc2:#1d4ed8;--up:#15803d;--down:#dc2626;--warn:#b45309;
+  --upbg:rgba(21,128,61,.10);--downbg:rgba(220,38,38,.10);--warnbg:rgba(180,83,9,.12);
+  --shadow:0 4px 16px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1420px;margin:0 auto;padding:18px 20px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#10b981);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+.brand h1{margin:0;font-size:18px;letter-spacing:.2px}
+.brand small{display:block;color:var(--t3);font-size:12px;margin-top:1px}
+.actions{display:flex;align-items:center;gap:8px}
+.btn{border:1px solid var(--line);background:var(--s1);color:var(--t1);border-radius:9px;padding:7px 12px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{border-color:var(--acc);color:var(--acc2)}
+.controls{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;box-shadow:var(--shadow)}
+.crow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clabel{font-size:12px;color:var(--t3);min-width:52px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:var(--s2);color:var(--t2);border-radius:8px;padding:5px 11px;font-size:12.5px;cursor:pointer;transition:.15s;user-select:none}
+.pill:hover{border-color:var(--t3);color:var(--t1)}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.search{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-width:210px}
+.search input{border:0;outline:0;background:transparent;color:var(--t1);width:100%;font-size:12.5px}
+.note{font-size:12px;color:var(--t3);background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:8px 12px;margin-bottom:14px}
+.note b{color:var(--t2)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:12px;color:var(--t3);margin-bottom:4px}
+.kpi .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.kpi .s{font-size:11.5px;color:var(--t3);margin-top:3px;font-variant-numeric:tabular-nums}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.card-h h2{margin:0;font-size:14.5px;font-weight:650}
+.card-h span{font-size:12px;color:var(--t3)}
+.dist svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:12.5px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--t3);font-weight:600;background:var(--s2);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none}
+th:hover{color:var(--t1)}
+th:first-child,td:first-child{text-align:center;width:44px}
+th.l,td.l{text-align:left}
+tr:hover td{background:var(--s2)}
+tr.click{cursor:pointer}
+.sym{font-weight:700;color:var(--acc2)}
+.sym:hover{text-decoration:underline}
+.subname{display:block;font-size:11.5px;color:var(--t3);max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10.5px;font-weight:600;margin-left:5px;vertical-align:1px}
+.b-new{background:var(--warnbg);color:var(--warn)}
+.b-mkt{background:var(--s3);color:var(--t2)}
+.up{color:var(--up)}
+.down{color:var(--down)}
+.muted{color:var(--t3)}
+.main-ret{font-weight:700;font-size:13.5px}
+.mult{display:block;font-size:11px;color:var(--t3);font-weight:500}
+.empty{padding:36px;text-align:center;color:var(--t3)}
+.foot{margin-top:20px;color:var(--t3);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">榜</div>
+      <div>
+        <h1>全球纯涨幅榜</h1>
+        <small id="subtitle">全市场扫描 · 30天 / 90天 / 180天 / 1年 / 3年 / 5年 · 含中位数与 P90 / P99 分位</small>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-csv">⬇ 导出当前 CSV</button>
+      <button class="btn" id="btn-theme">🌓 切换主题</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="crow">
+      <span class="clabel">市场</span>
+      <div class="pills" id="p-mkt"></div>
+    </div>
+    <div class="crow">
+      <span class="clabel">周期</span>
+      <div class="pills" id="p-h"></div>
+      <span class="clabel" style="margin-left:14px">市值</span>
+      <div class="pills" id="p-t"></div>
+      <span class="clabel" style="margin-left:14px">上市</span>
+      <div class="pills" id="p-age"></div>
+      <div class="search" id="search-box">
+        <span class="muted">🔍</span>
+        <input id="q" placeholder="搜代码 / 名称 / 行业...">
+      </div>
+    </div>
+  </div>
+
+  <div class="note" id="note"></div>
+  <div id="content"></div>
+
+  <div class="foot">
+    <div><b>口径说明：</b>数据取自 TradingView 全市场扫描器（普通股主代码，无抽样偏差）；股票默认市值 ≥1 亿美元，加密货币默认市值 ≥3 亿美元且 24 小时成交额 ≥1000 万美元（已剔除稳定币、包装币、质押衍生币和代币化资产）。</div>
+    <div><b>次新混排：</b>默认包含上市不足周期的次新/分拆/重组股（涨幅按 TradingView 上市至今口径，行内标橙色「次新」徽章），可在上方切换「仅满周期」或「仅次新」。点击代码直达 TradingView 图表。</div>
+    <div><b>刷新数据：</b>在项目目录下运行 <code>python3 fetch_winners.py</code> 即可更新全部 7 个市场。本页面仅做客观历史涨幅复盘，<b>不构成任何投资建议</b>。</div>
+  </div>
+</div>
+
+<script src="data/bundle.js"></script>
+<script>
+(function(){
+  const D = window.WINNERS_DATA;
+  if (!D) {
+    document.getElementById("content").innerHTML = '<div class="card empty">未找到 <code>data/bundle.js</code>，请先运行 <code>python3 fetch_winners.py</code>。</div>';
+    return;
+  }
+
+  const state = {
+    mkt: "overview",
+    h: "5y",
+    t: "all",
+    age: "all", // all | full | new
+    q: "",
+    sortKey: "ret",
+    sortDir: -1,
+  };
+
+  const mktOrder = ["overview", "us", "crypto", "jp", "cn", "hk", "kr", "tw"].filter(k => k === "overview" || D.markets[k]);
+  const mktLabel = k => k === "overview" ? "总览对比" : (D.markets[k]?.name || k);
+  const hMap = Object.fromEntries(D.horizons.map(x => [x.key, x]));
+  const tMap = Object.fromEntries(D.tiers.map(x => [x.key, x]));
+
+  document.getElementById("subtitle").textContent = `全市场零抽样扫描 · 数据更新 ${D.updated} · 7 个市场 / 6 个周期 / Top 100 + P50/P90/P99 分位`;
+
+  // Theme
+  const savedTheme = localStorage.getItem("gw_theme");
+  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+  document.getElementById("btn-theme").onclick = () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("gw_theme", next);
+  };
+
+  function fmtPct(v, plus = true) {
+    if (v === null || v === undefined || Number.isNaN(v)) return '<span class="muted">—</span>';
+    const cls = v > 0 ? "up" : v < 0 ? "down" : "muted";
+    const s = (plus && v > 0 ? "+" : "") + v.toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + "%";
+    return `<span class="${cls}">${s}</span>`;
+  }
+  function fmtPctPlain(v) {
+    if (v === null || v === undefined) return "";
+    return (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+  }
+  function fmtMult(v) {
+    if (v === null || v === undefined || v <= -100) return "";
+    const m = 1 + v / 100;
+    if (m >= 100) return m.toFixed(0) + "倍";
+    if (m >= 2) return m.toFixed(1) + "倍";
+    return "";
+  }
+  function fmtCagr(v, days) {
+    if (v === null || v === undefined || days < 365 || v <= -100) return "—";
+    const yrs = days / 365.0;
+    const c = (Math.pow(1 + v / 100, 1 / yrs) - 1) * 100;
+    return (c > 0 ? "+" : "") + c.toFixed(1) + "%/年";
+  }
+  function fmtCap(capYi) {
+    if (capYi === null || capYi === undefined) return "—";
+    if (capYi >= 10000) return (capYi / 10000).toFixed(2) + " 万亿";
+    if (capYi >= 100) return capYi.toFixed(0) + " 亿";
+    return capYi.toFixed(1) + " 亿";
+  }
+  function fmtAge(days) {
+    if (days === null || days === undefined) return "—";
+    if (days >= 365) return (days / 365).toFixed(1) + "年";
+    return days + "天";
+  }
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function tvUrl(sym) {
+    return "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(sym);
+  }
+
+  function renderPills(elId, items, activeKey, onPick) {
+    const el = document.getElementById(elId);
+    el.innerHTML = items.map(it => `<button class="pill${it.key === activeKey ? " on" : ""}" data-k="${it.key}">${esc(it.label)}</button>`).join("");
+    el.querySelectorAll(".pill").forEach(b => b.onclick = () => onPick(b.dataset.k));
+  }
+
+  function renderControls() {
+    renderPills("p-mkt", mktOrder.map(k => ({ key: k, label: mktLabel(k) })), state.mkt, k => { state.mkt = k; state.sortKey = "ret"; state.sortDir = -1; render(); });
+    renderPills("p-h", D.horizons.map(x => ({ key: x.key, label: x.label })), state.h, k => { state.h = k; render(); });
+    renderPills("p-t", D.tiers.map(x => ({ key: x.key, label: x.key === "all" ? "全部门槛" : x.label })), state.t, k => { state.t = k; render(); });
+    renderPills("p-age", [
+      { key: "all", label: "全部混排" },
+      { key: "full", label: "仅满周期" },
+      { key: "new", label: "仅次新" },
+    ], state.age, k => { state.age = k; render(); });
+    document.getElementById("search-box").style.display = state.mkt === "overview" ? "none" : "flex";
+  }
+
+  function renderOverview() {
+    const hl = hMap[state.h].label;
+    const tl = state.t === "all" ? "股票≥1亿美元 / 加密≥3亿美元" : `市值 ${tMap[state.t].label} 美元`;
+    document.getElementById("note").innerHTML = `当前查看：<b>7 大市场横向对比</b> · 周期 <b>${hl}</b> · ${tl}（<b>全市场零抽样统计</b>，包含混排的次新股）。点任意市场行查看该市场 Top 100 明细。`;
+
+    const rows = mktOrder.filter(k => k !== "overview").map(k => {
+      const m = D.markets[k];
+      const st = m.stats?.[state.t]?.[state.h];
+      return { k, name: m.name, st };
+    }).filter(x => x.st);
+
+    // SVG horizontal bar chart comparing P50, P90, P99
+    const maxRef = Math.max(100, ...rows.map(r => Math.max(Math.abs(r.st.p50), r.st.p90, r.st.p99)));
+    const capScale = v => Math.max(0, Math.min(1, v / maxRef)) * 420;
+    const chartH = rows.length * 46 + 44;
+    const barsSvg = `
+      <svg viewBox="0 0 860 ${chartH}" role="img" aria-label="各市场分位对比">
+        <g font-size="11.5" fill="var(--t3)">
+          <rect x="110" y="6" width="12" height="10" rx="2" fill="#3b82f6"/><text x="126" y="15">P50 中位数</text>
+          <rect x="215" y="6" width="12" height="10" rx="2" fill="#f59e0b"/><text x="231" y="15">P90 前10%门槛</text>
+          <rect x="340" y="6" width="12" height="10" rx="2" fill="#22c55e"/><text x="356" y="15">P99 前1%门槛</text>
+        </g>
+        ${rows.map((r, i) => {
+          const y = 32 + i * 46;
+          const w50 = capScale(r.st.p50);
+          const w90 = capScale(r.st.p90);
+          const w99 = capScale(r.st.p99);
+          return `
+            <g transform="translate(0,${y})">
+              <text x="100" y="21" text-anchor="end" fill="var(--t1)" font-size="12.5" font-weight="600">${esc(r.name)}</text>
+              <line x1="110" y1="20" x2="770" y2="20" stroke="var(--line)" stroke-dasharray="3 3"/>
+              <rect x="110" y="2" width="${w99.toFixed(1)}" height="10" rx="3" fill="#22c55e" opacity="0.88"/>
+              <rect x="110" y="14" width="${w90.toFixed(1)}" height="10" rx="3" fill="#f59e0b" opacity="0.92"/>
+              <rect x="110" y="26" width="${Math.max(2, w50).toFixed(1)}" height="8" rx="3" fill="#3b82f6"/>
+              <text x="${(118 + w99).toFixed(1)}" y="11" fill="var(--up)" font-size="11">P99 ${fmtPctPlain(r.st.p99)}</text>
+              <text x="${(118 + w90).toFixed(1)}" y="23" fill="var(--warn)" font-size="11">P90 ${fmtPctPlain(r.st.p90)}</text>
+              <text x="${(118 + Math.max(2, w50)).toFixed(1)}" y="34" fill="var(--acc2)" font-size="10.5">P50 ${fmtPctPlain(r.st.p50)}</text>
+            </g>`;
+        }).join("")}
+      </svg>`;
+
+    const tableRows = rows.map(({ k, name, st }) => {
+      const m1 = fmtMult(st.max);
+      return `<tr class="click" data-m="${k}">
+        <td class="muted">→</td>
+        <td class="l"><b>${esc(name)}</b><span class="subname">有效 ${st.count} 只（满周期 ${st.full} / 次新 ${st.new}）</span></td>
+        <td>${st.count}</td>
+        <td>${fmtPct(st.pos_pct, false)}</td>
+        <td>${fmtPct(st.p50)}</td>
+        <td><b>${fmtPct(st.p90)}</b></td>
+        <td><b>${fmtPct(st.p99)}</b></td>
+        <td class="main-ret">${fmtPct(st.max)}${m1 ? `<span class="mult">${m1}</span>` : ""}</td>
+        <td>${st.gt100}</td>
+        <td>${st.gt500}</td>
+        <td>${st.gt1000}</td>
+      </tr>`;
+    }).join("");
+
+    document.getElementById("content").innerHTML = `
+      <div class="card dist">
+        <div class="card-h">
+          <h2>${hl} 全市场涨幅分位对比（P50 / P90 / P99）</h2>
+          <span>看清楚“中位数”、“前 10%”和“前 1%”之间到底差多少</span>
+        </div>
+        ${barsSvg}
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <h2>7 个市场统计总表（${hl} · ${state.t === "all" ? "全部门槛" : tMap[state.t].label}）</h2>
+          <span>点击任意一行进入 Top 100 榜单</span>
+        </div>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th class="l">市场</th>
+                <th>样本数</th>
+                <th>上涨占比</th>
+                <th>P50 中位数</th>
+                <th>P90 前10%</th>
+                <th>P99 前1%</th>
+                <th>最高涨幅</th>
+                <th>≥+100%</th>
+                <th>≥+500%</th>
+                <th>≥+1000%</th>
+              </tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+        </div>
+      </div>`;
+
+    document.querySelectorAll("tr[data-m]").forEach(tr => {
+      tr.onclick = () => { state.mkt = tr.dataset.m; render(); };
+    });
+  }
+
+  function getFilteredRows() {
+    const m = D.markets[state.mkt];
+    if (!m) return [];
+    let list = (m.top?.[state.t]?.[state.h] || []).slice();
+    if (state.age === "full") list = list.filter(x => !x.n?.[state.h]);
+    if (state.age === "new") list = list.filter(x => !!x.n?.[state.h]);
+    const q = state.q.trim().toLowerCase();
+    if (q) {
+      list = list.filter(x =>
+        (x.code || "").toLowerCase().includes(q) ||
+        (x.name || "").toLowerCase().includes(q) ||
+        (x.ind || "").toLowerCase().includes(q)
+      );
+    }
+    const sk = state.sortKey;
+    const dir = state.sortDir;
+    list.sort((a, b) => {
+      let va, vb;
+      if (sk === "ret") { va = a.p?.[state.h]; vb = b.p?.[state.h]; }
+      else if (sk === "cap") { va = a.cap; vb = b.cap; }
+      else if (sk === "age") { va = a.age; vb = b.age; }
+      else { va = a.p?.[sk]; vb = b.p?.[sk]; }
+      if (va === null || va === undefined) return 1;
+      if (vb === null || vb === undefined) return -1;
+      return (va - vb) * dir;
+    });
+    return list.slice(0, 100);
+  }
+
+  function renderMarket() {
+    const m = D.markets[state.mkt];
+    const st = m.stats?.[state.t]?.[state.h];
+    const hl = hMap[state.h].label;
+    const hDays = hMap[state.h].days;
+    const tl = state.t === "all" ? (state.mkt === "crypto" ? "市值 ≥3 亿美元 + 24h成交 ≥1000 万" : "市值 ≥1 亿美元") : `市值 ${tMap[state.t].label} 美元`;
+
+    document.getElementById("note").innerHTML = `当前查看：<b>${esc(m.name)}</b> · 周期 <b>${hl}</b> · ${tl} · 上市口径：<b>${state.age === "all" ? "全部混排（含次新）" : state.age === "full" ? "仅满周期" : "仅次新"}</b>。全市场达标共 ${m.cleaned} 只（TradingView 原始匹配 ${m.total_tv} 只）。`;
+
+    if (!st) {
+      document.getElementById("content").innerHTML = '<div class="card empty">该筛选条件下暂无数据。</div>';
+      return;
+    }
+
+    const pPts = [
+      { lb: "P10", v: st.p10, c: "#64748b" },
+      { lb: "P25", v: st.p25, c: "#94a3b8" },
+      { lb: "P50 中位", v: st.p50, c: "#3b82f6" },
+      { lb: "P75", v: st.p75, c: "#60a5fa" },
+      { lb: "P90 前10%", v: st.p90, c: "#f59e0b" },
+      { lb: "P95 前5%", v: st.p95, c: "#fb923c" },
+      { lb: "P99 前1%", v: st.p99, c: "#22c55e" },
+    ];
+    const maxV = Math.max(50, st.p99);
+    const minV = Math.min(0, st.p10);
+    const span = Math.max(1, maxV - minV);
+    const zeroX = 110 + (-minV / span) * 620;
+    const xOf = v => 110 + ((v - minV) / span) * 620;
+    const distSvg = `
+      <svg viewBox="0 0 860 ${pPts.length * 30 + 26}">
+        <line x1="${zeroX.toFixed(1)}" y1="8" x2="${zeroX.toFixed(1)}" y2="${pPts.length * 30 + 8}" stroke="var(--t3)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="${zeroX.toFixed(1)}" y="${pPts.length * 30 + 22}" text-anchor="middle" fill="var(--t3)" font-size="10.5">0%</text>
+        ${pPts.map((pt, i) => {
+          const y = 14 + i * 30;
+          const x = xOf(pt.v);
+          const bx = Math.min(zeroX, x);
+          const bw = Math.max(2, Math.abs(x - zeroX));
+          const tx = pt.v >= 0 ? x + 8 : zeroX + 8;
+          return `
+            <g>
+              <text x="100" y="${y + 13}" text-anchor="end" fill="var(--t2)" font-size="12">${pt.lb}</text>
+              <rect x="${bx.toFixed(1)}" y="${y + 3}" width="${bw.toFixed(1)}" height="14" rx="3" fill="${pt.c}" opacity="0.9"/>
+              <text x="${tx.toFixed(1)}" y="${y + 14}" fill="var(--t1)" font-size="11.5" font-weight="600">${fmtPctPlain(pt.v)}</text>
+            </g>`;
+        }).join("")}
+      </svg>`;
+
+    const kpisHtml = `
+      <div class="kpis">
+        <div class="kpi"><div class="k">样本数</div><div class="v">${st.count}</div><div class="s">满周期 ${st.full} · 次新 ${st.new}</div></div>
+        <div class="kpi"><div class="k">上涨占比</div><div class="v">${st.pos_pct}%</div><div class="s">P10 = ${fmtPctPlain(st.p10)}</div></div>
+        <div class="kpi"><div class="k">P50 中位数</div><div class="v">${fmtPct(st.p50)}</div><div class="s">P25=${fmtPctPlain(st.p25)} / P75=${fmtPctPlain(st.p75)}</div></div>
+        <div class="kpi"><div class="k">P90 前 10% 门槛</div><div class="v">${fmtPct(st.p90)}</div><div class="s">前 5% = ${fmtPctPlain(st.p95)}</div></div>
+        <div class="kpi"><div class="k">P99 前 1% 门槛</div><div class="v">${fmtPct(st.p99)}</div><div class="s">榜首 = ${fmtPctPlain(st.max)}</div></div>
+        <div class="kpi"><div class="k">翻倍股 (≥+100%)</div><div class="v">${st.gt100} <span style="font-size:13px;color:var(--t3)">(${(100*st.gt100/st.count).toFixed(1)}%)</span></div><div class="s">6倍+ ${st.gt500} · 11倍+ ${st.gt1000}</div></div>
+      </div>`;
+
+    const rows = getFilteredRows();
+    const otherH = D.horizons.filter(x => x.key !== state.h);
+    const arrow = k => state.sortKey === k ? (state.sortDir < 0 ? " ↓" : " ↑") : "";
+
+    const bodyRows = rows.length ? rows.map((r, i) => {
+      const val = r.p?.[state.h];
+      const mult = fmtMult(val);
+      const isNew = !!r.n?.[state.h];
+      const cagr = hDays >= 365 ? fmtCagr(val, hDays) : null;
+      return `<tr>
+        <td class="muted">${i + 1}</td>
+        <td class="l">
+          <a class="sym" href="${tvUrl(r.s)}" target="_blank" rel="noopener">${esc(r.code)}</a>
+          ${isNew ? '<span class="badge b-new">次新</span>' : ""}
+          <span class="subname" title="${esc(r.name)}">${esc(r.name)}</span>
+        </td>
+        <td class="l"><span class="subname" style="max-width:160px;color:var(--t2)" title="${esc(r.ind)}">${esc(r.ind || "—")}</span></td>
+        <td>${fmtCap(r.cap)}</td>
+        <td class="main-ret">${fmtPct(val)}${mult ? `<span class="mult">${mult}</span>` : ""}</td>
+        ${hDays >= 365 ? `<td class="muted">${cagr}</td>` : ""}
+        ${otherH.map(h => `<td>${fmtPct(r.p?.[h.key])}</td>`).join("")}
+        <td class="muted">${r.listed ? r.listed.slice(0, 7) : "—"}<span class="subname" style="text-align:right">${fmtAge(r.age)}</span></td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="${6 + otherH.length + (hDays >= 365 ? 1 : 0)}" class="empty">没有符合条件的股票</td></tr>`;
+
+    document.getElementById("content").innerHTML = `
+      ${kpisHtml}
+      <div class="card dist">
+        <div class="card-h">
+          <h2>${esc(m.name)} · ${hl} 涨幅分位分布</h2>
+          <span>全市场 ${st.count} 只真实分布（非抽样、非截尾）</span>
+        </div>
+        ${distSvg}
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <h2>${esc(m.name)} · ${hl} 涨幅 Top ${rows.length}</h2>
+          <span>点击列头可排序；点代码直达 TradingView 图表</span>
+        </div>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="l">代码 / 名称</th>
+                <th class="l">行业</th>
+                <th data-sort="cap">市值(美元)${arrow("cap")}</th>
+                <th data-sort="ret">${hl}涨幅${arrow("ret")}</th>
+                ${hDays >= 365 ? "<th>折合年化</th>" : ""}
+                ${otherH.map(h => `<th data-sort="${h.key}">${h.label}${arrow(h.key)}</th>`).join("")}
+                <th data-sort="age">上市${arrow("age")}</th>
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+      </div>`;
+
+    document.querySelectorAll("th[data-sort]").forEach(th => {
+      th.onclick = () => {
+        const k = th.dataset.sort;
+        if (state.sortKey === k) state.sortDir *= -1;
+        else { state.sortKey = k; state.sortDir = -1; }
+        render();
+      };
+    });
+  }
+
+  function exportCsv() {
+    if (state.mkt === "overview") {
+      const cols = ["市场", "周期", "样本数", "上涨占比%", "P50%", "P90%", "P99%", "最高%", "翻倍家数", "6倍+家数", "11倍+家数"];
+      const lines = [cols.join(",")];
+      mktOrder.filter(k => k !== "overview").forEach(k => {
+        const m = D.markets[k];
+        const st = m.stats?.[state.t]?.[state.h];
+        if (!st) return;
+        lines.push([m.name, hMap[state.h].label, st.count, st.pos_pct, st.p50, st.p90, st.p99, st.max, st.gt100, st.gt500, st.gt1000].join(","));
+      });
+      downloadCsv(`全球纯涨幅榜_总览_${state.h}_${state.t}.csv`, lines.join("\n"));
+      return;
+    }
+    const m = D.markets[state.mkt];
+    const rows = getFilteredRows();
+    const cols = ["排名", "代码", "名称", "行业", "市值(亿美元)", "主周期", "涨幅%", "是否次新", "30天%", "90天%", "180天%", "1年%", "3年%", "5年%", "上市日期"];
+    const lines = [cols.join(",")];
+    const csvEsc = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+    rows.forEach((r, i) => {
+      lines.push([
+        i + 1, csvEsc(r.code), csvEsc(r.name), csvEsc(r.ind), r.cap,
+        hMap[state.h].label, r.p?.[state.h] ?? "", r.n?.[state.h] ? "是" : "否",
+        r.p?.["30d"] ?? "", r.p?.["90d"] ?? "", r.p?.["180d"] ?? "",
+        r.p?.["1y"] ?? "", r.p?.["3y"] ?? "", r.p?.["5y"] ?? "", r.listed || ""
+      ].join(","));
+    });
+    downloadCsv(`全球纯涨幅榜_${m.name}_${state.h}_${state.t}.csv`, lines.join("\n"));
+  }
+
+  function downloadCsv(name, text) {
+    const blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  document.getElementById("btn-csv").onclick = exportCsv;
+  document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+
+  function render() {
+    renderControls();
+    if (state.mkt === "overview") renderOverview();
+    else renderMarket();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
